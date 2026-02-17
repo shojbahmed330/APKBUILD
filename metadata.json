@@ -1,5 +1,5 @@
 {
-  "name": "Finalizing",
+  "name": "Finalizing zip",
   "description": "AI-powered system for building hybrid Android apps with full hardware access.",
   "requestFramePermissions": [
     "camera",

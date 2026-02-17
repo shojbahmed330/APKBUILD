@@ -5,18 +5,19 @@ import MobilePreview from './MobilePreview';
 import { MobileControls, DesktopBuildButton } from './DashboardControls';
 import { AppMode } from '../../types';
 
-interface PreviewLayoutProps {
-  props: any;
-}
-
-const PreviewLayout: React.FC<PreviewLayoutProps> = ({ props }) => {
+const PreviewLayout: React.FC<any> = (props) => {
   return (
     <div className="flex-1 flex flex-col lg:flex-row overflow-hidden relative bg-[#09090b]">
       <div className="flex-1 flex flex-col lg:flex-row h-full">
         <ChatBox 
-          messages={props.messages} input={props.input} setInput={props.setInput} 
-          isGenerating={props.isGenerating} handleSend={props.handleSend} mobileTab={props.mobileTab} 
-          selectedImage={props.selectedImage} setSelectedImage={props.setSelectedImage}
+          messages={props.messages} 
+          input={props.input} 
+          setInput={props.setInput} 
+          isGenerating={props.isGenerating} 
+          handleSend={props.handleSend} 
+          mobileTab={props.mobileTab} 
+          selectedImage={props.selectedImage} 
+          setSelectedImage={props.setSelectedImage}
           handleImageSelect={props.handleImageSelect}
         />
         <MobilePreview 
@@ -24,7 +25,8 @@ const PreviewLayout: React.FC<PreviewLayoutProps> = ({ props }) => {
           workspace={props.workspace}
           setWorkspace={props.setWorkspace}
           setMode={props.setMode} 
-          handleBuildAPK={props.handleBuildAPK} mobileTab={props.mobileTab}
+          handleBuildAPK={props.handleBuildAPK} 
+          mobileTab={props.mobileTab}
           isGenerating={props.isGenerating}
           projectConfig={props.projectConfig}
           projectId={props.projectId}

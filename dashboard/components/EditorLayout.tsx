@@ -5,11 +5,7 @@ import BuildStatusDisplay from './BuildStatusDisplay';
 import VersionHistory from './VersionHistory';
 import { AppMode } from '../../types';
 
-interface EditorLayoutProps {
-  props: any;
-}
-
-const EditorLayout: React.FC<EditorLayoutProps> = ({ props }) => {
+const EditorLayout: React.FC<any> = (props) => {
   return (
     <div className="flex-1 flex flex-col md:flex-row overflow-hidden animate-in fade-in duration-500 bg-[#09090b]">
       {props.buildStatus.status === 'idle' ? (
@@ -40,6 +36,8 @@ const EditorLayout: React.FC<EditorLayoutProps> = ({ props }) => {
               addFile={props.addFile}
               deleteFile={props.deleteFile}
               renameFile={props.renameFile}
+              lastThought={props.lastThought}
+              isGenerating={props.isGenerating}
             />
           )}
         </div>
@@ -49,6 +47,7 @@ const EditorLayout: React.FC<EditorLayoutProps> = ({ props }) => {
           message={props.buildStatus.message}
           apkUrl={props.buildStatus.apkUrl} 
           webUrl={props.buildStatus.webUrl}
+          runUrl={props.buildStatus.runUrl}
           buildSteps={props.buildSteps}
           handleSecureDownload={props.handleSecureDownload}
           resetBuild={() => props.setBuildStatus({ status: 'idle', message: '' })}

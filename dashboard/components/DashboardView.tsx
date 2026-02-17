@@ -1,9 +1,9 @@
 
 import React from 'react';
 import { AppMode, BuildStep, ProjectConfig, WorkspaceType } from '../types';
-import PreviewLayout from './components/PreviewLayout';
-import EditorLayout from './components/EditorLayout';
-import AppConfigView from './components/AppConfigView';
+import PreviewLayout from './PreviewLayout';
+import EditorLayout from './EditorLayout';
+import AppConfigView from './AppConfigView';
 
 interface DashboardViewProps {
   mode: AppMode;
@@ -18,7 +18,7 @@ interface DashboardViewProps {
   setWorkspace: (w: WorkspaceType) => void;
   selectedFile: string;
   setSelectedFile: (file: string) => void;
-  buildStatus: { status: string; message: string; apkUrl?: string; webUrl?: string };
+  buildStatus: { status: string; message: string; apkUrl?: string; webUrl?: string; runUrl?: string };
   setBuildStatus: (s: any) => void;
   buildSteps: BuildStep[];
   mobileTab: 'chat' | 'preview';
@@ -40,11 +40,23 @@ interface DashboardViewProps {
   handleRollback: (files: Record<string, string>, message: string) => void;
   previewOverride: Record<string, string> | null;
   setPreviewOverride: (files: Record<string, string> | null) => void;
+  runtimeError: any;
+  handleAutoFix: () => void;
+  // File management
+  openTabs: string[];
+  openFile: (path: string) => void;
+  closeFile: (path: string) => void;
+  addFile: (path: string) => void;
+  deleteFile: (path: string) => void;
+  renameFile: (old: string, next: string) => void;
+  lastThought?: string;
+  refreshHistory: () => void;
+  handleDeleteSnapshot: (id: string) => void;
 }
 
 const DashboardView: React.FC<DashboardViewProps> = (props) => {
   if (props.mode === AppMode.PREVIEW) {
-    return <PreviewLayout props={props} />;
+    return <PreviewLayout {...props} />;
   }
 
   if (props.mode === AppMode.CONFIG) {
@@ -57,8 +69,7 @@ const DashboardView: React.FC<DashboardViewProps> = (props) => {
     );
   }
 
-  // Passing all necessary props to EditorLayout
-  return <EditorLayout props={props} />;
+  return <EditorLayout {...props} />;
 };
 
 export default DashboardView;

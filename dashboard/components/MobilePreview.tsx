@@ -29,7 +29,6 @@ const MobilePreview: React.FC<MobilePreviewProps> = ({
 }) => {
   const [showSplash, setShowSplash] = useState(false);
   const [showQrModal, setShowQrModal] = useState(false);
-  const [qrDataUrl, setQrDataUrl] = useState<string | null>(null);
   const [copied, setCopied] = useState(false);
   const { t } = useLanguage();
   
@@ -38,19 +37,7 @@ const MobilePreview: React.FC<MobilePreviewProps> = ({
   const hasFiles = !!projectFiles[entryPath];
 
   const previewUrl = projectId ? `${window.location.origin}/preview/${projectId}?workspace=${workspace}` : null;
-
-  useEffect(() => {
-    if (showQrModal && previewUrl) {
-      import('https://esm.sh/qrcode').then(QRCode => {
-        QRCode.toDataURL(previewUrl, {
-          width: 250,
-          margin: 1,
-          color: { dark: '#ec4899', light: '#ffffff' },
-          errorCorrectionLevel: 'H'
-        }).then(url => setQrDataUrl(url));
-      });
-    }
-  }, [showQrModal, previewUrl]);
+  const qrImageUrl = previewUrl ? `https://api.qrserver.com/v1/create-qr-code/?size=250x250&data=${encodeURIComponent(previewUrl)}&color=ec4899` : null;
 
   useEffect(() => {
     if (hasFiles && !isGenerating) {
@@ -101,7 +88,7 @@ const MobilePreview: React.FC<MobilePreviewProps> = ({
               srcDoc={finalHtml} 
               className="w-full h-full border-none bg-[#09090b]" 
               title="preview" 
-              key={repairSuccess ? 'repaired' : 'normal'} // Forces iframe re-load if needed
+              key={repairSuccess ? 'repaired' : 'normal'} 
               sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-modals" 
             />
             
@@ -177,19 +164,19 @@ const MobilePreview: React.FC<MobilePreviewProps> = ({
         )}
       </PreviewFrame>
 
-      {showQrModal && (
+      {showQrModal && qrImageUrl && (
         <div className="fixed inset-0 z-[500] flex items-center justify-center bg-black/95 backdrop-blur-3xl p-6 animate-in fade-in duration-500">
           <div className="max-w-md w-full glass-tech p-10 rounded-[3rem] border-pink-500/20 flex flex-col items-center text-center relative animate-in zoom-in duration-700">
-            <button onClick={() => { setShowQrModal(false); setQrDataUrl(null); }} className="absolute top-8 right-8 p-3 bg-white/5 hover:bg-white/10 rounded-2xl text-zinc-500 transition-all"><X size={20}/></button>
+            <button onClick={() => setShowQrModal(false)} className="absolute top-8 right-8 p-3 bg-white/5 hover:bg-white/10 rounded-2xl text-zinc-500 transition-all"><X size={20}/></button>
             <div className="p-4 bg-white rounded-[2rem] mb-10 shadow-[0_0_80px_rgba(236,72,153,0.3)] w-[240px] h-[240px] flex items-center justify-center overflow-hidden border-[8px] border-white">
-               {qrDataUrl ? <img src={qrDataUrl} className="w-full h-full object-contain" /> : <Loader2 className="animate-spin text-pink-500" size={24}/>}
+               <img src={qrImageUrl} className="w-full h-full object-contain" alt="QR Preview" />
             </div>
             <div className="space-y-6 w-full">
               <div className="bg-black/40 border border-white/5 p-4 rounded-2xl flex items-center justify-between gap-4 shadow-inner">
                 <span className="text-[10px] font-mono text-zinc-500 truncate">{previewUrl}</span>
                 <button onClick={copyLink} className="p-2.5 bg-white/5 hover:bg-pink-600 rounded-xl transition-all shadow-xl">{copied ? <Check size={14} className="text-green-500"/> : <Copy size={14}/>}</button>
               </div>
-              <button onClick={() => { setShowQrModal(false); setQrDataUrl(null); }} className="w-full py-5 bg-pink-600 rounded-2xl font-black uppercase text-[10px] tracking-widest shadow-2xl shadow-pink-600/30 active:scale-95 transition-all">Dismiss Terminal</button>
+              <button onClick={() => setShowQrModal(false)} className="w-full py-5 bg-pink-600 rounded-2xl font-black uppercase text-[10px] tracking-widest shadow-2xl shadow-pink-600/30 active:scale-95 transition-all">Dismiss Terminal</button>
             </div>
           </div>
         </div>
